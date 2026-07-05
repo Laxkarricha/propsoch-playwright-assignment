@@ -92,31 +92,32 @@ test.describe('Fair Price Calculator Test Suite', () => {
    await page.waitForTimeout(3000);
   });
 
-  test('Test 4- Verify Need Help Popup', async ({ page }) => {
+  test('Test 4 - Verify Need Help Popup', async ({ page }) => {
 
-   await page.goto('https://www.propsoch.com/fair-price-calculator/prestige-somerville/202');
-  
-   // Verify Need Help
-   const needHelpButton = page.getByText('Need Help');
-   await expect(needHelpButton).toBeVisible();
-   await needHelpButton.click();
+  await page.goto('https://www.propsoch.com/fair-price-calculator/prestige-somerville/202');
 
-   // Verify Cross Button
-   const closeButton = page.getByRole('button');
-   await expect(closeButton).toBeVisible();
-   await closeButton.click();
+  // Verify Need Help button
+  const needHelpButton = page.getByText('Need Help');
+  await expect(needHelpButton).toBeVisible();
 
-   // Verify Get Started Button
-   const getStartedButton = page.getByRole('button',{name: 'Get Started'});
-   await expect(getStartedButton).toBeVisible();
-   await getStartedButton.click();
+  // Open popup
+  await needHelpButton.click();
 
-   // Taking Screenshot
-   await page.screenshot({
+  // Verify popup opened successfully
+  await expect(page.getByRole('heading', { name: 'Help Center' })).toBeVisible();
+
+  // Verify Close button is visible
+  const closeButton = page.getByRole('button').first();
+  await expect(closeButton).toBeVisible();
+
+  // Take screenshot of popup
+  await page.screenshot({
     path: 'screenshots/test4-need-help.png',
     fullPage: true
-   });
-   await page.waitForTimeout(3000);
   });
-  
+
+  // Close popup
+  await closeButton.click();
+
+});
 });
